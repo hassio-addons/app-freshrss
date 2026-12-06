@@ -9,7 +9,7 @@ SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 ARG FRESHRSS_VERSION="1.31.0"
 RUN \
     apk add --no-cache \
-        nginx=1.30.8-r1 \
+        nginx=1.30.8-r2 \
         php84-ctype=8.4.28-r0 \
         php84-curl=8.4.28-r0 \
         php84-dom=8.4.28-r0 \
