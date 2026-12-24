@@ -6,7 +6,7 @@ FROM ${BUILD_FROM}
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
 # Setup base
-ARG FRESHRSS_VERSION="1.31.0"
+ARG FRESHRSS_VERSION="1.31.1"
 RUN \
     apk add --no-cache \
         nginx=1.30.9-r0 \
