@@ -3,6 +3,9 @@ server {
 
     include /etc/nginx/includes/server_params.conf;
 
+    # Home Assistant compresses for the browser, and would unpack this first.
+    gzip off;
+
     allow   172.30.32.2;
     deny    all;
 
@@ -13,7 +16,7 @@ server {
         # under a path it hands out per session. FreshRSS builds its absolute
         # URLs around X-Forwarded-Prefix, so the path is passed on under that
         # name. Everything else it renders is relative and needs no help.
-        fastcgi_param HTTP_X_FORWARDED_PREFIX $http_x_ingress_path if_not_empty;
+        fastcgi_param HTTP_X_FORWARDED_PREFIX $ingress_prefix if_not_empty;
 
         {{ if .auto_login }}
         # Home Assistant has already established who is asking by the time a
