@@ -2,13 +2,14 @@
 # shellcheck shell=bash
 # ==============================================================================
 # Home Assistant Community App: FreshRSS
-# Configures nginx for use with FreshRSS
+# Configures NGINX for use with FreshRSS
 # ==============================================================================
 
 # Generate Ingress configuration
 bashio::var.json \
     auto_login "^$(bashio::config 'ingress_auto_login')" \
     interface "$(bashio::app.ip_address)" \
+    port "^$(bashio::app.ingress_port)" \
     | tempio \
         -template /etc/nginx/templates/ingress.gtpl \
         -out /etc/nginx/servers/ingress.conf

@@ -1,5 +1,5 @@
 server {
-    listen {{ .interface }}:8099 default_server;
+    listen {{ .interface }}:{{ .port }} default_server;
 
     include /etc/nginx/includes/server_params.conf;
 
@@ -22,7 +22,7 @@ server {
         # Home Assistant has already established who is asking by the time a
         # request reaches Ingress, so FreshRSS is told to accept that, and each
         # person gets an account of their own. The name is worked out from the
-        # Home Assistant user by the maps in nginx.conf.
+        # Home Assistant user by the maps in upstream.conf.
         #
         # Unlike the header variants of this, REMOTE_USER cannot be reached by
         # a client: NGINX prefixes every incoming header with HTTP_, so nothing
