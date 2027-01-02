@@ -89,7 +89,7 @@ if ! bashio::fs.file_exists "${DATA_DIR}/config.php"; then
         --environment=production \
         --api-enabled=true \
         --allow-robots=false \
-        --disable-update=true;
+        --disable-update=true
     then
         bashio::exit.nok "Installing FreshRSS failed!"
     fi
@@ -116,7 +116,7 @@ if ! bashio::fs.file_exists "${DATA_DIR}/users/${username}/config.php"; then
     # take it as a command line argument, which leaves it in the process list.
     # It is set below instead.
     if ! php84 "${FRESHRSS_DIR}/cli/create-user.php" \
-        --user="${username}" "${default_feeds[@]}";
+        --user="${username}" "${default_feeds[@]}"
     then
         bashio::exit.nok "Creating the '${username}' account failed!"
     fi
@@ -128,11 +128,11 @@ if bashio::var.false "${auto_login}"; then
         # within FreshRSS itself, so it is only applied when the configured
         # value differs from the one applied last. Only a hash is stored.
         password_hash=$(printf '%s' "${password}" | sha256sum | cut -d ' ' -f 1)
-        if [[ "$(cat "${PASSWORD_STAMP}" 2>/dev/null)" != "${password_hash}" ]]; then
+        if [[ "$(cat "${PASSWORD_STAMP}" 2> /dev/null)" != "${password_hash}" ]]; then
             bashio::log.info "Setting the password of the '${username}' account..."
 
             if ! FRESHRSS_USER="${username}" FRESHRSS_PASSWORD="${password}" \
-                php84 /usr/share/freshrss/set-password.php;
+                php84 /usr/share/freshrss/set-password.php
             then
                 bashio::exit.nok \
                     "Setting the password of the '${username}' account failed!"
@@ -145,7 +145,7 @@ if bashio::var.false "${auto_login}"; then
 fi
 
 if ! FRESHRSS_AUTH_TYPE="${auth_type}" FRESHRSS_DEFAULT_USER="${username}" \
-    php84 /usr/share/freshrss/configure.php;
+    php84 /usr/share/freshrss/configure.php
 then
     bashio::exit.nok "Configuring FreshRSS failed!"
 fi
@@ -158,7 +158,7 @@ if bashio::var.true "${auto_login}"; then
     # Every account but the one this app set up for itself, which nobody signs
     # in to while Ingress does the signing in.
     accounts=$(find "${DATA_DIR}/users" -mindepth 2 -maxdepth 2 -name config.php \
-        -not -path "*/_/*" -not -path "*/${username}/*" -print -quit 2>/dev/null)
+        -not -path "*/_/*" -not -path "*/${username}/*" -print -quit 2> /dev/null)
     if bashio::var.is_empty "${accounts}"; then
         bashio::log.info \
             "The first of them to open the app administers FreshRSS."
